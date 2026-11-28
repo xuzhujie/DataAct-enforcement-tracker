@@ -63,6 +63,36 @@ test('current German and Danish operating pages stay traceable without creating 
   assert.equal(buildEnforcementCaseRegister(COUNTRY_RECORDS).length, 0)
 })
 
+test('2026-11-29 partial-country review keeps current legislative signals separate from enacted law', () => {
+  const expectedSources = [
+    ['at', 'eu-data-act-explained'],
+    ['at', 'at-parliament-data-act-status'],
+    ['be', 'be-draft-implementation-fr'],
+    ['cz', 'cz-ctu-monthly-monitoring-2026-06'],
+    ['pl', 'pl-sejm-data-act-status'],
+    ['sk', 'sk-nrsr-bill-1447-status'],
+    ['se', 'se-pts-data-act'],
+  ] as const
+
+  for (const [countryId, sourceId] of expectedSources) {
+    const source = COUNTRY_RECORDS.find((country) => country.id === countryId)?.sources.find((item) => item.id === sourceId)
+    assert.ok(source, `${countryId} should expose ${sourceId}`)
+    assert.equal(source.lastVerifiedAt, '2026-11-29')
+  }
+
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'at')?.implementationStage, 'not_located')
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'be')?.implementationStage, 'draft')
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'cz')?.implementationStage, 'legislative')
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'pl')?.implementationStage, 'legislative')
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'sk')?.implementationStage, 'legislative')
+  assert.equal(COUNTRY_RECORDS.find((country) => country.id === 'se')?.implementationStage, 'legislative')
+
+  const czechClarification = COUNTRY_RECORDS.find((country) => country.id === 'cz')?.sources.find((source) => source.id === 'cz-ctu-monthly-monitoring-2026-06')
+  assert.match(czechClarification?.note ?? '', /Data Governance Act/)
+  assert.ok(CHANGE_LOG.some((entry) => entry.id === '2026-11-29-eu27-status-refresh' && entry.evidenceStatus === 'verified'))
+  assert.equal(buildEnforcementCaseRegister(COUNTRY_RECORDS).length, 0)
+})
+
 test('the Netherlands records the enacted authority, reporting route, and domestic penalty caps', () => {
   const netherlands = COUNTRY_RECORDS.find((item) => item.id === 'nl')
 

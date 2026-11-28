@@ -7,6 +7,23 @@ export interface ChangeLogFilterState {
 
 export const CHANGE_LOG: ChangeLogEntry[] = [
   {
+    id: '2026-11-29-eu27-status-refresh',
+    date: '2026-11-29',
+    countryId: 'eu',
+    kind: 'review',
+    summary: '复核欧盟委员会当前 Data Act 说明页，以及奥地利、瑞典、比利时、捷克、波兰和斯洛伐克的官方状态材料：最新证据仍分别是运营页面、议会/政府法案或立法阶段，未足以把任何新增国家升级为 enacted；捷克 Act 60/2026 线索明确标注为 Data Governance Act 而非 Data Act。主管机关、一般投诉入口、国内法定罚则和实际处罚字段保持原状态，EU-27 可追溯公开 Data Act 案件仍为 0 条。',
+    sourceUrls: [
+      'https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained',
+      'https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0515',
+      'https://www.pts.se/internet-och-telefoni/dataforordningen/',
+      'https://news.belgium.be/fr/mise-en-oeuvre-du-reglement-europeen-sur-les-donnees',
+      'https://ctu.gov.cz/sites/default/files/obsah/ctu/monthly-monitoring-report-no.-06/2026/obrazky/mz-2026-06_-_na_web.pdf',
+      'https://api.sejm.gov.pl/sejm/term10/proceedings/69/2026-11-17/transcripts/267',
+      'https://www.nrsr.sk/web/Page.aspx?CPT=1447&CisObdobia=9&ZakZborID=13&sid=zakony%2Fzakon',
+    ],
+    evidenceStatus: 'verified',
+  },
+  {
     id: '2026-11-29-operational-source-refresh',
     date: '2026-11-29',
     countryId: 'eu',
