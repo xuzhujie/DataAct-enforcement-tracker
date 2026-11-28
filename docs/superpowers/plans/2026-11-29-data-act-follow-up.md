@@ -64,7 +64,7 @@
 
 - [x] Run tests, TypeScript/Lint, build, registry validation, and diff checks.
 - [x] Inspect the Native preview for the maintenance/update surfaces and check browser console logs.
-- [ ] Commit on top of the remote `main` head and push to GitHub.
+- [x] Commit on top of the remote `main` head and push to GitHub.
 
 ## Self-review
 
