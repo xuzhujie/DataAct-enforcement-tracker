@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { COUNTRY_RECORDS, DATA_AS_OF, GERMANY_ID } from '../src/data/registry'
-import { getCountryMetrics, getCoverageMetrics } from '../src/data/metrics'
+import { getCountryMetricCards, getCountryMetrics, getCoverageMetrics } from '../src/data/metrics'
 import { formatCoverage, formatDate, formatIssueLabel, formatVerificationStatus } from '../src/lib/format'
 import { buildCountryReference, DEFAULT_COUNTRY_FILTERS, filterCountries, filterIssues, formatCountryStatus, getComplaintRouteScope } from '../src/lib/view-model'
 import { buildJsonExport, buildMarkdownExport } from '../src/lib/export'
@@ -42,6 +42,28 @@ test('Germany does not turn an unlocated public penalty into a zero', () => {
   assert.equal(germany.enforcementSummary.publishedPenaltyStatus, 'not_located')
   assert.equal(germany.enforcementSummary.publishedPenaltyCount, null)
   assert.equal(getCountryMetrics(germany).publishedPenaltyLabel, '未定位到公开处罚决定')
+})
+
+test('metric cards expose field status and label the legal snapshot date', () => {
+  const germany = COUNTRY_RECORDS.find((item) => item.id === GERMANY_ID)!
+  const poland = COUNTRY_RECORDS.find((item) => item.id === 'pl')!
+  const coverageMetrics = getCoverageMetrics(COUNTRY_RECORDS)
+  const germanyCards = getCountryMetricCards(germany, getCountryMetrics(germany), coverageMetrics)
+  const polandCards = getCountryMetricCards(poland, getCountryMetrics(poland), coverageMetrics)
+
+  assert.deepEqual(germanyCards.map((card) => [card.field, card.status]), [
+    ['authority', 'verified'],
+    ['complaint_route', 'verified'],
+    ['penalty_schedule', 'verified'],
+    ['published_penalty', 'not_located'],
+  ])
+  assert.match(germanyCards.find((card) => card.field === 'published_penalty')?.note ?? '', /法律字段快照 2026年11月21日/)
+  assert.deepEqual(polandCards.map((card) => [card.field, card.status]), [
+    ['authority', 'pending'],
+    ['complaint_route', 'pending'],
+    ['penalty_schedule', 'pending'],
+    ['published_penalty', 'pending'],
+  ])
 })
 
 test('Germany has five complaint routes and a pending second-hand transfer issue', () => {

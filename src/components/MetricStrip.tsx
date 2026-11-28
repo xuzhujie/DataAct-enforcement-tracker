@@ -1,6 +1,8 @@
 import { Building2, Database, Gavel, Inbox } from 'lucide-react'
+import type { CountryMetricCard } from '../data/metrics'
+import { getCountryMetricCards } from '../data/metrics'
 import type { CountryMetrics, CountryRecord, CoverageMetrics } from '../data/types'
-import { formatCoverage, formatDate } from '../lib/format'
+import StatusTag from './StatusTag'
 
 interface MetricStripProps {
   record: CountryRecord
@@ -9,50 +11,32 @@ interface MetricStripProps {
 }
 
 export default function MetricStrip({ record, metrics, coverageMetrics }: MetricStripProps) {
-  const authority = record.competentAuthorities[0]
-  const intake = record.complaintRoutes[0]
-  const topTier = record.penaltySchedule[0]
-
-  const blocks = [
-    {
-      label: '主管机构',
-      value: authority?.nameEn ?? '待补齐',
-      note: authority?.name ?? '暂无已核验主管机构',
-      icon: Building2,
-    },
-    {
-      label: '投诉入口',
-      value: intake ? '在线投诉 / 报告' : '待补齐',
-      note: intake ? `${metrics.complaintRouteCount} 个在线入口 · ${intake.submissionMode}` : '未填入未经核验的入口',
-      icon: Inbox,
-    },
-    {
-      label: '法定罚款上限',
-      value: topTier?.label ?? '—',
-      note: topTier?.maximum ?? '该国罚则待核验',
-      icon: Gavel,
-      accent: Boolean(topTier),
-    },
-    {
-      label: '已公开处罚',
-      value: metrics.publishedPenaltyLabel,
-      note: `${formatCoverage(record.coverage)} · EU-27 ${coverageMetrics.deepCount} 已核验 / ${coverageMetrics.partialCount} 部分 / ${coverageMetrics.queueCount} 待补齐 · ${formatDate(record.lastVerifiedAt)}`,
-      icon: Database,
-    },
-  ]
+  const blocks = getCountryMetricCards(record, metrics, coverageMetrics)
+  const metricIcons: Record<CountryMetricCard['field'], typeof Building2> = {
+    authority: Building2,
+    complaint_route: Inbox,
+    penalty_schedule: Gavel,
+    published_penalty: Database,
+  }
 
   return (
     <section className="metric-strip" aria-label={`${record.name} 核心指标`}>
-      {blocks.map(({ label, value, note, icon: Icon, accent }) => (
-        <article className="metric-block" key={label}>
-          <div className="metric-block__topline">
-            <span>{label}</span>
-            <Icon aria-hidden="true" size={18} strokeWidth={1.7} />
-          </div>
-          <strong className={accent ? 'metric-block__value metric-block__value--penalty' : 'metric-block__value'}>{value}</strong>
-          <p>{note}</p>
-        </article>
-      ))}
+      {blocks.map(({ field, label, value, note, status, accent }) => {
+        const Icon = metricIcons[field]
+        return (
+          <article className="metric-block" key={field}>
+            <div className="metric-block__topline">
+              <span>{label}</span>
+              <div className="metric-block__status">
+                <StatusTag status={status} />
+                <Icon aria-hidden="true" size={18} strokeWidth={1.7} />
+              </div>
+            </div>
+            <strong className={accent ? 'metric-block__value metric-block__value--penalty' : 'metric-block__value'}>{value}</strong>
+            <p>{note}</p>
+          </article>
+        )
+      })}
     </section>
   )
 }

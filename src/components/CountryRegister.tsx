@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, ChevronsUpDown } from 'lucide-react'
+import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import type { CountryRecord } from '../data/types'
 import { EU_COUNTRIES_SOURCE_URL } from '../data/registry'
 import { formatComplaintIntake, formatCountryImplementingAct, formatPublishedPenalties, formatCountryStatus, formatImplementationStage } from '../lib/view-model'
@@ -24,12 +24,12 @@ export default function CountryRegister({ countries, totalCountryCount = countri
         <table className="data-table country-table">
           <thead>
             <tr>
-              <th>国家 <ChevronsUpDown aria-hidden="true" size={12} /></th>
-              <th>实施法 <ChevronsUpDown aria-hidden="true" size={12} /></th>
-              <th>投诉入口 <ChevronsUpDown aria-hidden="true" size={12} /></th>
-              <th>公开处罚 <ChevronsUpDown aria-hidden="true" size={12} /></th>
-              <th>状态 <ChevronsUpDown aria-hidden="true" size={12} /></th>
-              <th>实施阶段 <ChevronsUpDown aria-hidden="true" size={12} /></th>
+              <th>国家</th>
+              <th>实施法</th>
+              <th>投诉入口</th>
+              <th>公开处罚</th>
+              <th>状态</th>
+              <th>实施阶段</th>
               <th aria-label="打开" />
             </tr>
           </thead>

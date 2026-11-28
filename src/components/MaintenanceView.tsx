@@ -104,7 +104,7 @@ export default function MaintenanceView({ items, issueLenses }: { items: ReviewQ
               <p>{item.reason}</p>
               <div className="review-targets"><span>待补字段</span>{item.targetFields.map((field) => <b key={field}>{field}</b>)}</div>
               <div className="review-item__footer">
-                <small>上次核验：{formatDate(item.lastVerifiedAt)}</small>
+                <small>法律字段快照：{formatDate(item.lastVerifiedAt)}</small>
                 <div className="review-item__sources">
                   {item.sourceUrls.slice(0, 3).map((url) => <a key={url} href={url} target="_blank" rel="noreferrer">来源 <ArrowUpRight aria-hidden="true" size={12} /></a>)}
                 </div>
