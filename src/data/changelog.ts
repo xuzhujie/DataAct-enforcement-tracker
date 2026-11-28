@@ -7,6 +7,19 @@ export interface ChangeLogFilterState {
 
 export const CHANGE_LOG: ChangeLogEntry[] = [
   {
+    id: '2026-11-29-operational-source-refresh',
+    date: '2026-11-29',
+    countryId: 'eu',
+    kind: 'review',
+    summary: '补入德国 BNetzA 当前 Data Act 义务与数据处理服务商切换页面，以及丹麦 Digitaliseringsstyrelsen 当前 FAQ，作为主管机关、投诉流程和联网硬件争议映射的运营监测来源；这些页面不改变国内法定罚款上限、实际处罚状态或草案字段，EU-27 当前公开 Data Act 案件仍为 0 条。',
+    sourceUrls: [
+      'https://bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Pflichten/start.html',
+      'https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Hintergrund/3-Anbieter/start.html',
+      'https://digst.dk/tilsyn/dataforordningen/faq-om-dataforordningen/',
+    ],
+    evidenceStatus: 'verified',
+  },
+  {
     id: '2026-11-21-maintenance-issue-lens-summary',
     date: '2026-11-21',
     countryId: 'eu',

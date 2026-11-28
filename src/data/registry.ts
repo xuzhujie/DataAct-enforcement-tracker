@@ -28,6 +28,8 @@ const urls = {
   dadg15: 'https://www.gesetze-im-internet.de/dadg/__15.html',
   bnetzaAnnouncement: 'https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260530_DA.html',
   bnetzaBfdi: 'https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Datenschutz/start.html',
+  bnetzaDuties: 'https://bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Pflichten/start.html',
+  bnetzaSwitching: 'https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Hintergrund/3-Anbieter/start.html',
   nlAcmDataAct: 'https://www.acm.nl/en/publications/acm-now-authorized-enforce-data-act',
   nlSmartDevices: 'https://www.acm.nl/en/online-platforms/data/data-smart-devices',
   nlSmartDeviceReport: 'https://www.acm.nl/nl/uw-melding-over-een-online-platform-clouddienst-data-uit-uw-slimme-apparaat',
@@ -63,6 +65,7 @@ const urls = {
   dkLaw: 'https://www.retsinformation.dk/eli/lta/2025/1618',
   dkSupervision: 'https://digst.dk/tilsyn/dataforordningen/tilsyn-med-dataforordningen/',
   dkDataAct: 'https://digst.dk/tilsyn/dataforordningen/reglerne-i-dataforordningen/',
+  dkFaq: 'https://digst.dk/tilsyn/dataforordningen/faq-om-dataforordningen/',
   dkComplaintCitizen: 'https://www.borger.dk/internet-og-sikkerhed/klag-over-overtraedelser-af-dataforordningen',
   dkComplaintBusiness: 'https://virk.dk/myndigheder/stat/Digitaliseringsstyrelsen/selvbetjening/klage-over-dataforordningen/',
   fiLaw: 'https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1148',
@@ -160,9 +163,9 @@ export const EU_COUNTRIES_SOURCE_URL = urls.euCountries
 
 const source = (record: SourceRecord): SourceRecord => record
 
-const evidence = (sourceUrls: string[], evidenceStatus: VerificationStatus): EvidenceMetadata => ({
+const evidence = (sourceUrls: string[], evidenceStatus: VerificationStatus, lastVerifiedAt = DATA_AS_OF): EvidenceMetadata => ({
   sourceUrls,
-  lastVerifiedAt: DATA_AS_OF,
+  lastVerifiedAt,
   evidenceStatus,
 })
 
@@ -272,6 +275,24 @@ const sources = {
     sourceType: 'joint-guidance',
     lastVerifiedAt: DATA_AS_OF,
     evidenceStatus: 'verified',
+  }),
+  bnetzaDuties: source({
+    id: 'bnetza-data-act-duties',
+    label: 'BNetzA · Data Act reporting and notification duties',
+    url: urls.bnetzaDuties,
+    sourceType: 'authority',
+    lastVerifiedAt: '2026-11-29',
+    evidenceStatus: 'verified',
+    note: 'Current operational guidance on Data Act reporting and notification duties; it supplements the DADG and complaint forms but does not itself amend the statutory penalty schedule or evidence a public penalty decision.',
+  }),
+  bnetzaSwitching: source({
+    id: 'bnetza-data-act-provider-switching',
+    label: 'BNetzA · Data Act switching and data-processing providers',
+    url: urls.bnetzaSwitching,
+    sourceType: 'authority',
+    lastVerifiedAt: '2026-11-29',
+    evidenceStatus: 'verified',
+    note: 'Current BNetzA material on switching between data-processing services; it is operational guidance and not a record of an actual enforcement case.',
   }),
   nlAcmDataAct: source({
     id: 'nl-acm-data-act',
@@ -577,6 +598,15 @@ const sources = {
     sourceType: 'authority',
     lastVerifiedAt: DATA_AS_OF,
     evidenceStatus: 'verified',
+  }),
+  dkFaq: source({
+    id: 'dk-data-act-faq',
+    label: 'Digitaliseringsstyrelsen · Data Act FAQ',
+    url: urls.dkFaq,
+    sourceType: 'authority',
+    lastVerifiedAt: '2026-11-29',
+    evidenceStatus: 'verified',
+    note: 'Current official FAQ used to refresh the operational supervision and complaint-route evidence; it does not establish a new penalty amount or an actual enforcement decision.',
   }),
   dkComplaintCitizen: source({
     id: 'dk-data-act-complaint-citizen',
@@ -1513,8 +1543,8 @@ const germanIssues: IssueRecord[] = [
     status: 'verified',
     evidenceSummary: 'BNetzA 投诉表单列出 access-by-design / access-by-default 以及未按规定提供可用数据等场景。',
     nextAction: '核验联网产品和相关服务的默认访问能力、请求处理时限、格式与完整性。',
-    sourceUrls: [urls.complaintAccess, urls.bnetzaDataAct, urls.dadg15],
-    evidence: evidence([urls.complaintAccess, urls.bnetzaDataAct, urls.dadg15], 'verified'),
+    sourceUrls: [urls.complaintAccess, urls.bnetzaDataAct, urls.dadg15, urls.bnetzaDuties],
+    evidence: evidence([urls.complaintAccess, urls.bnetzaDataAct, urls.dadg15, urls.bnetzaDuties], 'verified', '2026-11-29'),
   },
   {
     issue: 'third_party_sharing',
@@ -1588,6 +1618,8 @@ const germanSources = [
   sources.dadg15,
   sources.bnetzaAnnouncement,
   sources.bnetzaBfdi,
+  sources.bnetzaDuties,
+  sources.bnetzaSwitching,
 ]
 
 const germany: CountryRecord = {
@@ -1864,7 +1896,7 @@ const denmarkPenaltySchedule: PenaltyTier[] = [
   },
 ]
 
-const denmarkIssueSources = [urls.dkSupervision, urls.dkDataAct, urls.dkLaw, urls.euDataAct]
+const denmarkIssueSources = [urls.dkSupervision, urls.dkDataAct, urls.dkFaq, urls.dkLaw, urls.euDataAct]
 const denmarkIssues = standardDeviceIssues('Datadelingsloven §2、§10；Digitaliseringsstyrelsen 负责监督与投诉', denmarkIssueSources)
 
 const denmarkTimeline: TimelineEvent[] = [
@@ -1900,6 +1932,7 @@ const denmarkSources = [
   sources.dkLaw,
   sources.dkSupervision,
   sources.dkDataAct,
+  sources.dkFaq,
   sources.dkComplaintCitizen,
   sources.dkComplaintBusiness,
 ]

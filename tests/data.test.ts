@@ -51,6 +51,18 @@ test('Germany has five complaint routes and a pending second-hand transfer issue
   assert.equal(germany.issues.find((issue) => issue.issue === 'second_hand_transfer')?.status, 'pending')
 })
 
+test('current German and Danish operating pages stay traceable without creating enforcement cases', () => {
+  const germany = COUNTRY_RECORDS.find((item) => item.id === GERMANY_ID)!
+  const denmark = COUNTRY_RECORDS.find((item) => item.id === 'dk')!
+
+  assert.ok(germany.sources.some((source) => source.id === 'bnetza-data-act-duties' && source.lastVerifiedAt === '2026-11-29'))
+  assert.ok(germany.sources.some((source) => source.id === 'bnetza-data-act-provider-switching' && source.lastVerifiedAt === '2026-11-29'))
+  assert.ok(germany.issues.find((issue) => issue.issue === 'device_access')?.sourceUrls.includes('https://bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Pflichten/start.html'))
+  assert.ok(denmark.sources.some((source) => source.id === 'dk-data-act-faq' && source.lastVerifiedAt === '2026-11-29'))
+  assert.ok(CHANGE_LOG.some((entry) => entry.id === '2026-11-29-operational-source-refresh' && entry.evidenceStatus === 'verified'))
+  assert.equal(buildEnforcementCaseRegister(COUNTRY_RECORDS).length, 0)
+})
+
 test('the Netherlands records the enacted authority, reporting route, and domestic penalty caps', () => {
   const netherlands = COUNTRY_RECORDS.find((item) => item.id === 'nl')
 
