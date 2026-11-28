@@ -1,7 +1,7 @@
 import { ArrowUpRight, Link2 } from 'lucide-react'
 import type { SourceRecord } from '../data/types'
 import { formatDate } from '../lib/format'
-import { getSourceFreshness } from '../lib/freshness'
+import { getCurrentIsoDate, getSourceFreshness } from '../lib/freshness'
 import StatusTag from './StatusTag'
 
 const freshnessLabels = {
@@ -12,6 +12,8 @@ const freshnessLabels = {
 } as const
 
 export default function SourceList({ sources }: { sources: SourceRecord[] }) {
+  const freshnessAsOf = getCurrentIsoDate()
+
   return (
     <section className="source-panel" aria-labelledby="source-list-title">
       <div className="subpanel-heading">
@@ -26,7 +28,7 @@ export default function SourceList({ sources }: { sources: SourceRecord[] }) {
           <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="source-card">
             <span className="source-card__label">{source.label} <ArrowUpRight aria-hidden="true" size={13} /></span>
             <div className="source-card__meta">
-              <span>{source.sourceType} · <span className={`source-freshness source-freshness--${getSourceFreshness(source.lastVerifiedAt).status}`}>{freshnessLabels[getSourceFreshness(source.lastVerifiedAt).status]}</span> · {formatDate(source.lastVerifiedAt)}</span>
+              <span>{source.sourceType} · <span className={`source-freshness source-freshness--${getSourceFreshness(source.lastVerifiedAt, freshnessAsOf).status}`}>{freshnessLabels[getSourceFreshness(source.lastVerifiedAt, freshnessAsOf).status]}</span> · {formatDate(source.lastVerifiedAt)}</span>
               <StatusTag status={source.evidenceStatus} />
             </div>
             {source.note && <p>{source.note}</p>}

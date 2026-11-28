@@ -2,11 +2,12 @@ import type { CountryRecord, IssueType } from '../data/types'
 import { CHANGE_LOG } from '../data/changelog'
 import { buildEnforcementMonitors } from '../data/monitoring'
 import { buildReviewQueue } from '../data/review-queue'
-import { getSourceFreshness } from './freshness'
+import { getCurrentIsoDate, getSourceFreshness } from './freshness'
 import { filterIssues, formatComplaintRouteScope, getComplaintRouteScope } from './view-model'
 
 function getExportPayload(record: CountryRecord, activeIssues: IssueType[]) {
   const issues = filterIssues(record.issues, activeIssues)
+  const sourceFreshnessAsOf = getCurrentIsoDate()
   return {
     country: record.name,
     countryEn: record.nameEn,
@@ -27,7 +28,8 @@ function getExportPayload(record: CountryRecord, activeIssues: IssueType[]) {
     selectedIssueTypes: issues.map((issue) => issue.issue),
     issues,
     sources: record.sources,
-    sourceFreshness: record.sources.map((source) => ({ sourceId: source.id, ...getSourceFreshness(source.lastVerifiedAt) })),
+    sourceFreshnessAsOf,
+    sourceFreshness: record.sources.map((source) => ({ sourceId: source.id, ...getSourceFreshness(source.lastVerifiedAt, sourceFreshnessAsOf) })),
     changeLog: CHANGE_LOG.filter((entry) => entry.countryId === record.id),
   }
 }
@@ -48,7 +50,7 @@ export function buildMarkdownExport(record: CountryRecord, activeIssues: IssueTy
     ? payload.issues.map((issue) => `- **${issue.label}** · ${issue.euArticles.join('、')} · ${issue.status}\n  - ${issue.evidenceSummary}\n  - 下一步：${issue.nextAction}`).join('\n')
     : '- 当前筛选没有事项记录'
   const sources = payload.sources.map((source) => `- [${source.label}](${source.url})`).join('\n')
-  const sourceFreshness = payload.sources.map((source) => `- [${source.label}](${source.url})：${getSourceFreshness(source.lastVerifiedAt).status} · ${source.lastVerifiedAt}`).join('\n')
+  const sourceFreshness = payload.sources.map((source) => `- [${source.label}](${source.url})：${getSourceFreshness(source.lastVerifiedAt, payload.sourceFreshnessAsOf).status} · ${source.lastVerifiedAt}`).join('\n')
   const changeLog = payload.changeLog.length
     ? payload.changeLog.map((entry) => `- ${entry.date} · ${entry.kind} · ${entry.summary}`).join('\n')
     : '- 当前国家没有变更日志记录'

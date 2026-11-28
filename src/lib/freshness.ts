@@ -4,7 +4,10 @@ import type { SourceFreshness } from '../data/types'
 const DAY_MS = 24 * 60 * 60 * 1000
 
 export function getCurrentIsoDate(now = new Date()): string {
-  return now.toISOString().slice(0, 10)
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 function parseIsoDate(value?: string): number | null {

@@ -29,8 +29,10 @@ if (cases.length > 0) {
   }))
 }
 
+const updatedAt = items.reduce((latest, item) => item.date > latest ? item.date : latest, DATA_AS_OF)
+
 const payload = {
-  updated_at: DATA_AS_OF,
+  updated_at: updatedAt,
   source: cases.length > 0
     ? 'dataact-enforcement-tracker src/data/registry.ts'
     : 'dataact-enforcement-tracker src/data/changelog.ts',

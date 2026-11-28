@@ -1,7 +1,13 @@
 {
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-11-29",
   "source": "dataact-enforcement-tracker src/data/changelog.ts",
   "items": [
+    {
+      "title": "复核欧盟委员会当前 Data Act 说明页，以及奥地利、瑞典、比利时、捷克、波兰和斯洛伐克的官方状态材料：最新证据仍分…",
+      "link": "https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained",
+      "date": "2026-11-29",
+      "summary": "复核欧盟委员会当前 Data Act 说明页，以及奥地利、瑞典、比利时、捷克、波兰和斯洛伐克的官方状态材料：最新证据仍分别是运营页面、议会/政府法案或立法阶段，未足以把任何新增国家升级为 enacted；捷克 Act 60/2026 线索明确标注为 Data Governance Act 而非 Data Act。主管机关、一般投诉入口、国内法定罚则和实际处罚字段保持原状态，EU-27 可追溯公开 "
+    },
     {
       "title": "补入德国 BNetzA 当前 Data Act 义务与数据处理服务商切换页面，以及丹麦 Digitaliseringss…",
       "link": "https://bundesnetzagentur.de/DE/Fachthemen/Digitales/DataAct/Pflichten/start.html",
@@ -43,12 +49,6 @@
       "link": "https://www.aki.ee/rahvusvaheline/euroopa-andmestrateegia/andmemaarus",
       "date": "2026-11-21",
       "summary": "补入爱沙尼亚 AKI Data Act 说明页和匈牙利议会 T/13050/8 官方草案：两条材料分别用于确认国家说明/研究线索与匈牙利草案权限分工；均不升级为最终主管机关、一般投诉入口或已生效国内罚则。"
-    },
-    {
-      "title": "复核拉脱维亚证据时发现原先引用的 likumi.lv 内阁议定书页面无法确认 Data Act 内容，已移除其“已核验实…",
-      "link": "https://www.varam.gov.lv/lv/jaunums/latvija-divus-gadus-vadis-ziemelvalstu-un-baltijas-valstu-darba-grupu-es-digitala-regulejuma-jautajumos",
-      "date": "2026-11-21",
-      "summary": "复核拉脱维亚证据时发现原先引用的 likumi.lv 内阁议定书页面无法确认 Data Act 内容，已移除其“已核验实施责任”表述，改用 VARAM 官方页面作为政策/协调 research lead；该来源不再用于证明主管机关、投诉入口或国内罚则，相关字段继续保持 pending/not_located。"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { COUNTRY_RECORDS, DATA_AS_OF, GERMANY_ID } from '../src/data/registry'
 import { getCountryMetrics, getCoverageMetrics } from '../src/data/metrics'
@@ -588,6 +589,25 @@ test('exports include only the active issue view and preserve source traceabilit
   assert.match(markdown, /DADG §15/)
   assert.match(markdown, /BNetzA/)
   assert.match(markdown, /www\.bundesnetzagentur\.de/)
+})
+
+test('operational source dates after the legal snapshot stay usable in country exports', () => {
+  const germany = COUNTRY_RECORDS.find((item) => item.id === GERMANY_ID)!
+  const json = JSON.parse(buildJsonExport(germany, [])) as { sourceFreshness: Array<{ sourceId: string; status: string }> }
+  const currentOperationalSource = json.sourceFreshness.find((entry) => entry.sourceId === 'bnetza-data-act-duties')
+
+  assert.ok(currentOperationalSource)
+  assert.notEqual(currentOperationalSource.status, 'unknown')
+})
+
+test('updates feed timestamp matches the newest emitted update item', () => {
+  const feed = JSON.parse(readFileSync(new URL('../public/data/updates.json', import.meta.url), 'utf8')) as {
+    updated_at: string
+    items: Array<{ date: string }>
+  }
+  const newestItemDate = feed.items.reduce((latest, item) => item.date > latest ? item.date : latest, '0000-00-00')
+
+  assert.equal(feed.updated_at, newestItemDate)
 })
 
 test('actual enforcement cases stay separate from statutory penalties and remain honest when empty', () => {
